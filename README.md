@@ -8,8 +8,8 @@ Flutter stable ve Android SDK kurulu olmalıdır. Depoda Android platform klasö
 
 ```bash
 flutter create --platforms=android --org com.eduquestionapp .
-python3 tool/configure_android.py
 flutter pub get
+python3 tool/configure_android.py
 flutter run
 ```
 

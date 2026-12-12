@@ -30,11 +30,11 @@ jobs:
       - name: Generate Android platform files
         run: flutter create --platforms=android --org com.eduquestionapp .
 
-      - name: Configure Android notification and Java compatibility
-        run: python3 tool/configure_android.py
-
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Configure Android notification and Java compatibility
+        run: python3 tool/configure_android.py
 
       - name: Test
         run: flutter test

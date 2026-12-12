@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 
@@ -30,17 +31,7 @@ def configure_gradle() -> None:
 
     content = gradle_file.read_text()
     is_kotlin = gradle_file.suffix == ".kts"
-    compile_sdk = (
-        ("    compileSdk = flutter.compileSdkVersion\n", "    compileSdk = 36\n")
-        if is_kotlin
-        else (
-            "    compileSdkVersion flutter.compileSdkVersion\n",
-            "    compileSdkVersion 36\n",
-        )
-    )
-    if compile_sdk[0] not in content and compile_sdk[1] not in content:
-        raise SystemExit(f"Could not find compileSdk setting in {gradle_file}")
-    content = content.replace(*compile_sdk, 1)
+    content = set_compile_sdk(gradle_file, content, is_kotlin)
 
     setting = (
         "        isCoreLibraryDesugaringEnabled = true\n"
@@ -78,6 +69,58 @@ def configure_gradle() -> None:
     gradle_file.write_text(content)
 
 
+def set_compile_sdk(gradle_file: Path, content: str, is_kotlin: bool) -> str:
+    compile_sdk = (
+        ("    compileSdk = flutter.compileSdkVersion\n", "    compileSdk = 36\n")
+        if is_kotlin
+        else (
+            "    compileSdkVersion flutter.compileSdkVersion\n",
+            "    compileSdkVersion 36\n",
+        )
+    )
+    if compile_sdk[0] in content:
+        return content.replace(*compile_sdk, 1)
+    if compile_sdk[1] not in content:
+        raise SystemExit(f"Could not find compileSdk setting in {gradle_file}")
+    return content
+
+
+def configure_image_picker_plugin() -> None:
+    plugin_file = Path(".flutter-plugins-dependencies")
+    if not plugin_file.exists():
+        raise SystemExit(f"Could not find generated plugin metadata: {plugin_file}")
+    plugins = json.loads(plugin_file.read_text()).get("plugins", {}).get("android", [])
+    for plugin in plugins:
+        if plugin.get("name") != "image_picker_android":
+            continue
+        android_directory = Path(plugin["path"]) / "android"
+        gradle_file = next(
+            (
+                path
+                for path in (
+                    android_directory / "build.gradle.kts",
+                    android_directory / "build.gradle",
+                )
+                if path.exists()
+            ),
+            None,
+        )
+        if gradle_file is None:
+            raise SystemExit(
+                f"Could not find image_picker_android Gradle file in {android_directory}"
+            )
+        content = gradle_file.read_text()
+        content = set_compile_sdk(
+            gradle_file,
+            content,
+            gradle_file.suffix == ".kts",
+        )
+        gradle_file.write_text(content)
+        return
+    raise SystemExit("image_picker_android was not found in generated plugin metadata")
+
+
 if __name__ == "__main__":
     configure_manifest()
     configure_gradle()
+    configure_image_picker_plugin()
