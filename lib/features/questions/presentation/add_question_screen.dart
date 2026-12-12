@@ -62,9 +62,37 @@ class _AddQuestionScreenState extends ConsumerState<AddQuestionScreen> {
         maxWidth: 1800,
       );
       if (selected == null || !mounted) return;
+      final savedPath = await _persistImage(selected.path);
+      if (mounted) setState(() => _imagePath = savedPath);
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Görsel alınamadı: $error')),
+        );
+      }
+    }
+  }
+
+  Future<String> _persistImage(String sourcePath) async {
+    final directory = await getApplicationDocumentsDirectory();
+    final imagesDirectory =
+        Directory(p.join(directory.path, 'question_images'));
+    await imagesDirectory.create(recursive: true);
+    final savedPath = p.join(
+      imagesDirectory.path,
+      '${DateTime.now().microsecondsSinceEpoch}${p.extension(sourcePath)}',
+    );
+    await File(sourcePath).copy(savedPath);
+    return savedPath;
+  }
+
+  Future<void> _cropSelectedImage() async {
+    final sourcePath = _imagePath;
+    if (sourcePath == null) return;
+    try {
       final colors = Theme.of(context).colorScheme;
       final cropped = await ImageCropper().cropImage(
-        sourcePath: selected.path,
+        sourcePath: sourcePath,
         compressQuality: 82,
         uiSettings: [
           AndroidUiSettings(
@@ -76,21 +104,13 @@ class _AddQuestionScreenState extends ConsumerState<AddQuestionScreen> {
           IOSUiSettings(title: 'Soruyu kırp'),
         ],
       );
-      if (cropped == null) return;
-      final directory = await getApplicationDocumentsDirectory();
-      final imagesDirectory =
-          Directory(p.join(directory.path, 'question_images'));
-      await imagesDirectory.create(recursive: true);
-      final savedPath = p.join(
-        imagesDirectory.path,
-        '${DateTime.now().microsecondsSinceEpoch}${p.extension(cropped.path)}',
-      );
-      await File(cropped.path).copy(savedPath);
+      if (cropped == null || !mounted) return;
+      final savedPath = await _persistImage(cropped.path);
       if (mounted) setState(() => _imagePath = savedPath);
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Görsel alınamadı: $error')),
+          SnackBar(content: Text('Görsel kırpılamadı: $error')),
         );
       }
     }
@@ -144,6 +164,7 @@ class _AddQuestionScreenState extends ConsumerState<AddQuestionScreen> {
               imagePath: _imagePath,
               onCamera: () => _pickImage(ImageSource.camera),
               onGallery: () => _pickImage(ImageSource.gallery),
+              onCrop: _imagePath == null ? null : _cropSelectedImage,
             ),
             const SizedBox(height: 22),
             Text('Sınav türü', style: Theme.of(context).textTheme.titleMedium),
@@ -236,10 +257,12 @@ class _ImagePickerCard extends StatelessWidget {
     required this.imagePath,
     required this.onCamera,
     required this.onGallery,
+    required this.onCrop,
   });
   final String? imagePath;
   final VoidCallback onCamera;
   final VoidCallback onGallery;
+  final VoidCallback? onCrop;
 
   @override
   Widget build(BuildContext context) {
@@ -277,6 +300,14 @@ class _ImagePickerCard extends StatelessWidget {
                   label: const Text('Galeri'),
                 ),
               ),
+              if (onCrop != null)
+                Expanded(
+                  child: TextButton.icon(
+                    onPressed: onCrop,
+                    icon: const Icon(Icons.crop_outlined),
+                    label: const Text('Kırp'),
+                  ),
+                ),
             ],
           ),
         ],
