@@ -18,9 +18,6 @@ class YksHataAvcisiApp extends ConsumerWidget {
       themeMode: themeMode,
       theme: _theme(Brightness.light),
       darkTheme: _theme(Brightness.dark),
-      builder: (context, child) => MaterialUiCompatibilityBridge(
-        child: child ?? const SizedBox.shrink(),
-      ),
       home: const AppShell(),
     );
   }
