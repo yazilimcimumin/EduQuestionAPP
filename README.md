@@ -13,7 +13,7 @@ python3 tool/configure_android.py
 flutter run
 ```
 
-Kurulum betiği bildirim iznini, Android compile SDK 36 ayarını ve `flutter_local_notifications` için gerekli Java API desugaring ayarlarını ekler. Kamera/galeri görselleri cihazın uygulama dizinine kopyalanır. Veriler internet bağlantısı olmadan SQLite'ta tutulur.
+Kurulum betiği bildirim iznini, Android compile SDK 36 ayarını ve `flutter_local_notifications` için gerekli Java API desugaring ayarlarını ekler. Ayrıca JDK 17 ile crash veren iki `image_picker_android` lint kontrolünü devre dışı bırakır. Kamera/galeri görselleri cihazın uygulama dizinine kopyalanır. Veriler internet bağlantısı olmadan SQLite'ta tutulur.
 
 ## GitHub Actions ile APK
 

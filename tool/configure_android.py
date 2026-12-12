@@ -115,6 +115,24 @@ def configure_image_picker_plugin() -> None:
             content,
             gradle_file.suffix == ".kts",
         )
+        if gradle_file.suffix == ".kts":
+            lint_block = "    lint {\n"
+            lint_setting = (
+                '        disable.addAll(setOf("EasterEgg", "StopShip"))\n'
+            )
+        else:
+            lint_block = "    lintOptions {\n"
+            lint_setting = "        disable 'EasterEgg', 'StopShip'\n"
+        if "EasterEgg" not in content and "StopShip" not in content:
+            if lint_block not in content:
+                raise SystemExit(
+                    f"Could not find lint configuration in {gradle_file}"
+                )
+            content = content.replace(
+                lint_block,
+                lint_block + lint_setting,
+                1,
+            )
         gradle_file.write_text(content)
         return
     raise SystemExit("image_picker_android was not found in generated plugin metadata")
