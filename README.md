@@ -16,4 +16,4 @@ Günlük Android bildirimi için oluşturulan `android/app/src/main/AndroidManif
 
 ## GitHub Actions ile APK
 
-`main` dalına push veya **Actions → Build Android APK → Run workflow** ile release derlemesi başlatılır. Workflow Android dosyalarını üretir, bağımlılıkları kurar, `flutter analyze` ve release APK derlemesini çalıştırır. Sonuçta Actions çalışmasının **Artifacts** bölümünden `yks-hata-avcisi-release-apk` indirilebilir.
+`main` dalına push veya **Actions → Build Android APK → Run workflow** ile release derlemesi başlatılır. Workflow Android dosyalarını üretir, bağımlılıkları kurar, `flutter test`, `flutter analyze` ve release APK derlemesini çalıştırır. Sonuçta Actions çalışmasının **Artifacts** bölümünden `yks-hata-avcisi-release-apk` indirilebilir.

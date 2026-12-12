@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
@@ -159,7 +159,7 @@ class _AddQuestionScreenState extends ConsumerState<AddQuestionScreen> {
             ),
             const SizedBox(height: 20),
             DropdownButtonFormField<String>(
-              value: _subject,
+              initialValue: _subject,
               decoration: const InputDecoration(labelText: 'Ders'),
               items: questionSubjects
                   .map((item) =>
