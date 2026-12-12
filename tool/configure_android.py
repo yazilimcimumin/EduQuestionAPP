@@ -30,6 +30,18 @@ def configure_gradle() -> None:
 
     content = gradle_file.read_text()
     is_kotlin = gradle_file.suffix == ".kts"
+    compile_sdk = (
+        ("    compileSdk = flutter.compileSdkVersion\n", "    compileSdk = 36\n")
+        if is_kotlin
+        else (
+            "    compileSdkVersion flutter.compileSdkVersion\n",
+            "    compileSdkVersion 36\n",
+        )
+    )
+    if compile_sdk[0] not in content and compile_sdk[1] not in content:
+        raise SystemExit(f"Could not find compileSdk setting in {gradle_file}")
+    content = content.replace(*compile_sdk, 1)
+
     setting = (
         "        isCoreLibraryDesugaringEnabled = true\n"
         if is_kotlin

@@ -13,7 +13,7 @@ flutter pub get
 flutter run
 ```
 
-Kurulum betiği bildirim iznini ve `flutter_local_notifications` için gerekli Java API desugaring ayarlarını ekler. Kamera/galeri görselleri cihazın uygulama dizinine kopyalanır. Veriler internet bağlantısı olmadan SQLite'ta tutulur.
+Kurulum betiği bildirim iznini, Android compile SDK 36 ayarını ve `flutter_local_notifications` için gerekli Java API desugaring ayarlarını ekler. Kamera/galeri görselleri cihazın uygulama dizinine kopyalanır. Veriler internet bağlantısı olmadan SQLite'ta tutulur.
 
 ## GitHub Actions ile APK
 
