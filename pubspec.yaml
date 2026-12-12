@@ -4,18 +4,19 @@ publish_to: none
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.5.0 <4.0.0'
+  sdk: '>=3.11.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.13.0
   cupertino_icons: ^1.0.8
   flutter_riverpod: ^2.6.1
   sqflite: ^2.4.1
   path_provider: ^2.1.5
   path: ^1.9.1
-  image_picker: ^1.1.2
-  image_cropper: ^9.1.0
+  image_picker: ^1.2.4
+  image_cropper: ^10.0.0
   fl_chart: ^0.70.2
   flutter_local_notifications: ^19.0.0
   timezone: ^0.10.0

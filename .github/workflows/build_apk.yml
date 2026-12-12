@@ -30,21 +30,14 @@ jobs:
       - name: Generate Android platform files
         run: flutter create --platforms=android --org com.eduquestionapp .
 
-      - name: Declare Android notification permission
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-
-          manifest = Path("android/app/src/main/AndroidManifest.xml")
-          content = manifest.read_text()
-          permission = '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />'
-          if permission not in content:
-              content = content.replace("<application", f"{permission}\n    <application", 1)
-              manifest.write_text(content)
-          PY
-
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Configure Android notification and Java compatibility
+        run: python3 tool/configure_android.py
+
+      - name: Test
+        run: flutter test
 
       - name: Analyze
         run: flutter analyze
