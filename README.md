@@ -8,11 +8,12 @@ Flutter stable ve Android SDK kurulu olmalıdır. Depoda Android platform klasö
 
 ```bash
 flutter create --platforms=android --org com.eduquestionapp .
+python3 tool/configure_android.py
 flutter pub get
 flutter run
 ```
 
-Günlük Android bildirimi için oluşturulan `android/app/src/main/AndroidManifest.xml` dosyasına `<application>` satırından önce `<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />` ekleyin. Kamera/galeri görselleri cihazın uygulama dizinine kopyalanır. Veriler internet bağlantısı olmadan SQLite'ta tutulur.
+Kurulum betiği bildirim iznini ve `flutter_local_notifications` için gerekli Java API desugaring ayarlarını ekler. Kamera/galeri görselleri cihazın uygulama dizinine kopyalanır. Veriler internet bağlantısı olmadan SQLite'ta tutulur.
 
 ## GitHub Actions ile APK
 
